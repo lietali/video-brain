@@ -30,7 +30,7 @@ mkdir -p ~/.config/video-brain && printf '%s' 'gsk_YOUR_KEY' > ~/.config/video-b
 ```
 Windows (PowerShell): `mkdir $HOME\.config\video-brain -Force; Set-Content $HOME\.config\video-brain\groq_key 'gsk_YOUR_KEY'`
 
-A file instead of an environment variable because some agents (Hermes, for one) remove API keys from the commands they run, as a safety measure. `GROQ_API_KEY` in your environment also works where the agent passes it through. Only the audio is sent to Groq.
+It's a file, not an environment variable, because agents differ in which variables reach the commands they run (Hermes removes API keys on purpose). A file works everywhere. Only the audio is sent to Groq.
 
 ## 2. Install the skill
 
@@ -95,7 +95,7 @@ Topics come from your videos, not a fixed list. A cooking reel creates `cooking`
 | Variable | Default | |
 |---|---|---|
 | `VIDEO_BRAIN_DIR` | `~/video-brain` | where the vault lives |
-| `~/.config/video-brain/groq_key` (file) or `GROQ_API_KEY` | none | Whisper for videos without captions |
+| `~/.config/video-brain/groq_key` (a file, not a variable) | none | Whisper for videos without captions |
 | `VIDEO_BRAIN_COOKIES` | none | path to a `cookies.txt` for sites that need login |
 | `VIDEO_BRAIN_MAX_FRAMES` | 40 | frames per video |
 | `VIDEO_BRAIN_MAX_MINUTES` | 20 | long videos: frames and Whisper cover the first N minutes (captions cover all) |

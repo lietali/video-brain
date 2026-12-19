@@ -253,12 +253,9 @@ KEY_FILE = Path("~/.config/video-brain/groq_key").expanduser()
 
 
 def groq_key() -> str:
-    """Key file first: some agents (Hermes) strip GROQ_API_KEY from shell commands on purpose."""
-    if KEY_FILE.exists():
-        k = KEY_FILE.read_text(encoding="utf-8").strip()
-        if k:
-            return k
-    return os.environ.get("VIDEO_BRAIN_GROQ_KEY") or os.environ.get("GROQ_API_KEY") or ""
+    """The key lives in one file only. Agents differ in which env vars reach shell commands
+    (Hermes strips API keys on purpose), so a file is the one place that works everywhere."""
+    return KEY_FILE.read_text(encoding="utf-8").strip() if KEY_FILE.exists() else ""
 
 
 def groq_whisper(audio: Path) -> list[str]:

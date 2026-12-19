@@ -65,6 +65,6 @@ Finish one link completely (check = OK) before starting the next.
 - Run `BRAIN lint` after a sweep and fix broken links or index gaps you caused.
 
 ## Settings
-- Groq key: file `~/.config/video-brain/groq_key` (or env `GROQ_API_KEY`)
+- Groq key: file `~/.config/video-brain/groq_key` only (environment variables are not read)
 - `VIDEO_BRAIN_DIR` vault path · `VIDEO_BRAIN_COOKIES` a cookies.txt for yt-dlp (logged-in platforms)
 - `VIDEO_BRAIN_MAX_FRAMES` (default 40) · `VIDEO_BRAIN_MAX_MINUTES` (default 20; longer videos: frames + Whisper cover the first N minutes, captions cover all)
