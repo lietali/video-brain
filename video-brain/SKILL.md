@@ -17,6 +17,7 @@ Turns saved video links into a wiki the agent reads before answering. You (the a
 - Vault = `$VIDEO_BRAIN_DIR`, default `~/video-brain`.
 - Run `BRAIN doctor`. Missing yt-dlp or ffmpeg: tell the user the install line from README.md and stop. Missing Groq key: tell the user once that reels without captions will have no transcript until they save a free key from console.groq.com/keys to `~/.config/video-brain/groq_key`. If they paste a key in chat, write it to that file (`chmod 600`), never into the vault, and don't repeat it back.
 - You must be able to view images (Read on a .jpg, or an image/vision tool). If image viewing fails, stop and tell the user; don't write a page from the transcript alone and call it done.
+- Files this skill ships (keep them together): `scripts/brain.py`, `templates/RULES.md`, `templates/source.md`, `templates/hub.md`.
 - No vault: `BRAIN init`, then tell the user where it is and that they can write their projects and interests in `RULES.md` under "Your preferences".
 - Read `<vault>/RULES.md` before any write. The user's preferences there override defaults in this file.
 
